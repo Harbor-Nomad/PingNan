@@ -1,0 +1,1015 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>平南站 - 地铁乘客服务</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 统一的 Tailwind 配置 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af', // 地铁蓝
+                        secondary: '#f59e0b', // 警示黄
+                        tertiary: '#10b981', // 安全绿
+                        dark: '#1e293b',
+                        light: '#f8fafc'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+            .card-hover:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- 顶部导航栏 -->
+    <header class="bg-primary text-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <i class="fa fa-subway text-2xl mr-2"></i>
+                <h1 class="text-xl md:text-2xl font-bold">南海有轨电车1号线-平南站</h1>
+                <div class="ml-4 text-1xl font-normal">0757-89970317</div>
+            </div>
+            <div class="text-sm md:text-base">
+                <span id="current-date-time" class="font-medium"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主内容区 -->
+    <main class="container mx-auto px-4 py-6">
+        <!-- 欢迎横幅 -->
+        <section class="mb-8 relative overflow-hidden rounded-xl shadow-lg">
+            <div class="bg-gradient-to-r from-primary to-blue-700 text-white p-6 md:p-8 relative z-10">
+                <h2 class="text-2xl md:text-3xl font-bold mb-2">欢迎使用平南站乘客服务</h2>
+                <p class="text-blue-100">您的便捷出行，我们的服务宗旨</p>
+                <div class="mt-4 flex space-x-4">
+                    <a href="#station-service-info" class="bg-white text-primary px-4 py-2 rounded-md font-medium hover:bg-blue-50 transition-custom flex items-center">
+                        <i class="fa fa-info-circle mr-2"></i>车站服务信息
+                    </a>
+                    <a href="#safety-info" class="bg-secondary text-white px-4 py-2 rounded-md font-medium hover:bg-yellow-500 transition-custom flex items-center">
+                        <i class="fa fa-shield mr-2"></i>安全科普
+                    </a>
+                </div>
+            </div>
+            <div class="absolute inset-0 opacity-20">
+                <img src="https://p26-doubao-search-sign.byteimg.com/labis/54eae44afa76b1ac63fa8ed345b97c47~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1776670141&amp;x-signature=w6OeOqR9EpvGzN0b8Bv%2BetAm72E%3D" alt="地铁站台" class="w-full h-full object-cover">
+            </div>
+        </section>
+
+        <!-- 车站服务信息 -->
+        <section id="station-service-info" class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="bg-primary text-white p-3 rounded-full mr-3">
+                    <i class="fa fa-info-circle text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">车站服务信息</h2>
+            </div>
+            
+            <!-- 运营基础信息 -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden mb-8">
+                <div class="h-64 overflow-hidden">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/1285dcf4325344cab9090f43e15d82bd~tplv-a9rns2rl98-image.image?rcl=2025102610162000C328A2505AC86089BF&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1762049781&amp;x-signature=IXUhATwrC5MD8%2Bcw2ny7N%2BX78Ow%3D" alt="运营基础信息" class="w-full h-full object-contain">
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                        <i class="fa fa-clock-o mr-2"></i>运营基础信息
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-medium text-gray-800">首末班车时间</h4>
+                            <div class="mt-1 text-sm text-gray-600 space-y-2">
+                                <p>开往虫雷岗（有轨）方向: <span class="font-medium">06:02 - 23:05</span></p>
+                                <p>开往林岳东（有轨）方向: <span class="font-medium">06:14 - 22:59</span></p>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-medium text-gray-800">途经线路</h4>
+                            <div class="mt-1 text-sm text-gray-600">
+                                <p>无</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 出口信息 -->
+            <div class="mb-8">
+                <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                    <i class="fa fa-map-marker mr-2"></i>出口信息
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- 出口A -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/d7a5e95977b14ec293e4341dc832dbc5~tplv-a9rns2rl98-image.image?rcl=202510261431138EBE6FCF7AAA88340566&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1762065075&amp;x-signature=8oJz%2F8la6dv9ouJNaw7L86ggknk%3D" alt="出口A" class="w-full h-full object-contain">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-primary mb-2">出口 A</h4>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-compass mr-2 text-primary"></i>西北向</p>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-building mr-2 text-primary"></i>永安路</p>
+                            <button onclick="showExitDetails('A')" class="w-full bg-primary text-white py-2 rounded-md hover:bg-blue-700 transition-custom flex items-center justify-center">
+                                <i class="fa fa-info-circle mr-2"></i>查看详情
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 出口B -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/7f017e6287a54bb38e0ce9b2439b94e7~tplv-a9rns2rl98-image.image?rcl=2025102614312974A889A33A925A3A7F68&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1762065091&amp;x-signature=LtBPKlaY2P7tCnEuJm4l%2FYWdoFk%3D" alt="出口B" class="w-full h-full object-contain">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-primary mb-2">出口 B</h4>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-compass mr-2 text-primary"></i>西南向</p>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-building mr-2 text-primary"></i>永安路</p>
+                            <button onclick="showExitDetails('B')" class="w-full bg-primary text-white py-2 rounded-md hover:bg-blue-700 transition-custom flex items-center justify-center">
+                                <i class="fa fa-info-circle mr-2"></i>查看详情
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 出口C -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/7700c218d5854cafaa6a7a01a2253264~tplv-a9rns2rl98-image.image?rcl=202510261431423733571247EF157430E2&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1762065104&amp;x-signature=SbqmYDjfIdbx1u2yXdgDq1Edhfw%3D" alt="出口C" class="w-full h-full object-contain">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-primary mb-2">出口 C</h4>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-compass mr-2 text-primary"></i>东南向</p>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-building mr-2 text-primary"></i>平洲中心小学</p>
+                            <button onclick="showExitDetails('C')" class="w-full bg-primary text-white py-2 rounded-md hover:bg-blue-700 transition-custom flex items-center justify-center">
+                                <i class="fa fa-info-circle mr-2"></i>查看详情
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 出口D -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/4e151397ea2b433f96e91150ca30aa1d~tplv-a9rns2rl98-image.image?rcl=202510261432003733571247EF15743986&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1762065122&amp;x-signature=t2VU0qBkZelSJs1%2BGOaYvOMv5BU%3D" alt="出口D" class="w-full h-full object-contain">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-primary mb-2">出口 D</h4>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-compass mr-2 text-primary"></i>东南向</p>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-building mr-2 text-primary"></i>永安路</p>
+                            <button onclick="showExitDetails('D')" class="w-full bg-primary text-white py-2 rounded-md hover:bg-blue-700 transition-custom flex items-center justify-center">
+                                <i class="fa fa-info-circle mr-2"></i>查看详情
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- 出口E -->
+                    <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                        <div class="h-64 overflow-hidden">
+                            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/0fc6d62cba44452382682fcfe62cf84b~tplv-a9rns2rl98-image.image?rcl=202510261432247BC8A0ABFC89363F51ED&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1762065146&amp;x-signature=Zc7MFlrthw7QhQPeVcSKG%2F734ac%3D" alt="出口E" class="w-full h-full object-contain">
+                        </div>
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold text-primary mb-2">出口 E</h4>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-compass mr-2 text-primary"></i>东南向</p>
+                            <p class="text-gray-600 mb-4"><i class="fa fa-building mr-2 text-primary"></i>永安路</p>
+                            <button onclick="showExitDetails('E')" class="w-full bg-primary text-white py-2 rounded-md hover:bg-blue-700 transition-custom flex items-center justify-center">
+                                <i class="fa fa-info-circle mr-2"></i>查看详情
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 公交信息 -->
+            <div class="mt-8 bg-white rounded-xl shadow-md p-6 mb-8">
+                <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    <i class="fa fa-bus mr-2"></i>公交信息
+                </h3>
+                <div class="mb-4">
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <button onclick="showBusDetails('A')" class="bg-blue-100 text-primary px-4 py-2 rounded-md hover:bg-blue-200 transition-custom flex items-center">
+                            <i class="fa fa-map-marker mr-2"></i>出口 A
+                        </button>
+                        <button onclick="showBusDetails('C')" class="bg-blue-100 text-primary px-4 py-2 rounded-md hover:bg-blue-200 transition-custom flex items-center">
+                            <i class="fa fa-map-marker mr-2"></i>出口 C
+                        </button>
+                        <button onclick="showBusDetails('D')" class="bg-blue-100 text-primary px-4 py-2 rounded-md hover:bg-blue-200 transition-custom flex items-center">
+                            <i class="fa fa-map-marker mr-2"></i>出口 D
+                        </button>
+                        <button onclick="showBusDetails('E')" class="bg-blue-100 text-primary px-4 py-2 rounded-md hover:bg-blue-200 transition-custom flex items-center">
+                            <i class="fa fa-map-marker mr-2"></i>出口 E
+                        </button>
+                    </div>
+                    <div id="bus-details" class="bg-gray-50 p-4 rounded-lg">
+                        <p class="text-gray-600 text-center">请选择一个出口查看公交信息</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 周边设施导航 -->
+            <div class="mt-8 bg-white rounded-xl shadow-md p-6 mb-8">
+                <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    <i class="fa fa-map mr-2"></i>周边设施导航
+                </h3>
+                <div class="mb-4">
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <button onclick="showFacilities('education')" class="bg-blue-100 text-blue-700 px-4 py-2 rounded-md hover:bg-blue-200 transition-custom flex items-center">
+                            <i class="fa fa-graduation-cap mr-2"></i>教育
+                        </button>
+                        <button onclick="showFacilities('medical')" class="bg-green-100 text-green-700 px-4 py-2 rounded-md hover:bg-green-200 transition-custom flex items-center">
+                            <i class="fa fa-hospital-o mr-2"></i>医疗
+                        </button>
+                        <button onclick="showFacilities('government')" class="bg-purple-100 text-purple-700 px-4 py-2 rounded-md hover:bg-purple-200 transition-custom flex items-center">
+                            <i class="fa fa-building-o mr-2"></i>政务
+                        </button>
+                        <button onclick="showFacilities('shopping')" class="bg-red-100 text-red-700 px-4 py-2 rounded-md hover:bg-red-200 transition-custom flex items-center">
+                            <i class="fa fa-shopping-cart mr-2"></i>商超
+                        </button>
+                    </div>
+                    <div id="facilities-details" class="bg-gray-50 p-4 rounded-lg">
+                        <p class="text-gray-600 text-center">请选择一个设施类别查看详情</p>
+                    </div>
+                </div>
+                <div class="mt-4">
+                    <a href="https://map.baidu.com/" target="_blank" class="text-primary hover:text-blue-700 font-medium flex items-center">
+                        <i class="fa fa-map-o mr-2"></i>打开百度地图导航
+                    </a>
+                </div>
+            </div>
+            
+            <!-- 站内设施指引和预约反馈 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- 站内设施指引 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/a0c5e13e18944ce893cf624551c8ea2f~tplv-a9rns2rl98-image.image?rcl=20251022152835CC1C7A8A93C71E25715A&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1763710159&amp;x-signature=5F9COBkgyNMaT2xtbCBfwaD3Sgk%3D" alt="站内设施指引" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fa fa-map-signs mr-2"></i>站内设施指引
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-medium text-gray-800 flex items-center">
+                                    <i class="fa fa-info-circle text-primary mr-2"></i>服务点
+                                </h4>
+                                <div class="mt-1 text-sm text-gray-600 ml-6">
+                                    <p>客服中心: 站厅中部</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800 flex items-center">
+                                    <i class="fa fa-bath text-primary mr-2"></i>便民设施
+                                </h4>
+                                <div class="mt-1 text-sm text-gray-600 ml-6">
+                                    <p>卫生间: B出口旁</p>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800 flex items-center">
+                                    <i class="fa fa-wheelchair text-primary mr-2"></i>通行设施
+                                </h4>
+                                <div class="mt-1 text-sm text-gray-600 ml-6">
+                                    <p>无障碍电梯: B口、E口</p>
+                                    <p>扶梯: 站厅-站台</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 车站联系热线 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/7c77f51f2d6c290a70115e8ac6ce75ba~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1776670141&amp;x-signature=FjqaR2dMgAFDs4F8OlNFLPcetdw%3D" alt="车站联系热线" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                            <i class="fa fa-phone-square mr-2"></i>车站联系热线
+                        </h3>
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-medium text-gray-800">值班电话</h4>
+                                <div class="mt-1">
+                                    <a href="tel:0757-89970317" class="text-primary hover:text-blue-700 font-medium flex items-center">
+                                        <i class="fa fa-phone mr-2"></i>0757-89970317
+                                    </a>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-medium text-gray-800">紧急求助</h4>
+                                <div class="mt-1 text-sm text-gray-600">
+                                    <p>紧急求助位置：站台头端、垂梯内部</p>
+                                </div>
+                            </div>
+                            <div>
+                                <button onclick="showFeedbackForm()" class="w-full bg-primary text-white py-2 rounded-md hover:bg-blue-700 transition-custom flex items-center justify-center">
+                                    <i class="fa fa-paper-plane mr-2"></i>意见反馈
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 安全科普 -->
+        <section id="safety-info" class="mb-12">
+            <div class="flex items-center mb-6">
+                <div class="bg-secondary text-white p-3 rounded-full mr-3">
+                    <i class="fa fa-shield text-xl"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">安全科普</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 乘车安全指南 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/877d614fe0434bb29cfd054804069431~tplv-a9rns2rl98-image.image?rcl=20251022152835CC1C7A8A93C71E25715A&amp;rk3s=8e244e95&amp;rrcfp=f06b921b&amp;x-expires=1763710166&amp;x-signature=aLgxASIa6cc4%2BzMEQwdyoqyNYQ4%3D" alt="乘车安全指南" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-secondary mb-2">乘车安全指南</h3>
+                        <p class="text-gray-600 mb-4">了解候车、乘车、换乘等场景的安全注意事项</p>
+                        <button onclick="showSafetyGuide()" class="w-full bg-secondary text-white py-2 rounded-md hover:bg-yellow-500 transition-custom flex items-center justify-center">
+                            <i class="fa fa-info-circle mr-2"></i>查看指南
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 应急处置流程 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/bb90d651c7905158f0e01c94a7c3248b~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1776670140&amp;x-signature=y7PFqT1kKmeOtP2368JRE9jc450%3D" alt="应急处置流程" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-secondary mb-2">应急处置流程</h3>
+                        <p class="text-gray-600 mb-4">火灾逃生、列车故障、人员晕倒等应急情况处理</p>
+                        <button onclick="showEmergencyProcedure()" class="w-full bg-secondary text-white py-2 rounded-md hover:bg-yellow-500 transition-custom flex items-center justify-center">
+                            <i class="fa fa-info-circle mr-2"></i>查看流程
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 设施安全使用 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p26-doubao-search-sign.byteimg.com/labis/e9d9645a0923d644060e1387765bfdc0~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1776670141&amp;x-signature=NPBiWnExM7WCq6i38qhdOmLz6Lc%3D" alt="设施安全使用" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-secondary mb-2">设施安全使用</h3>
+                        <p class="text-gray-600 mb-4">自动售票机、无障碍电梯、闸机等设施使用指南</p>
+                        <button onclick="showFacilitySafety()" class="w-full bg-secondary text-white py-2 rounded-md hover:bg-yellow-500 transition-custom flex items-center justify-center">
+                            <i class="fa fa-info-circle mr-2"></i>查看指南
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 安全互动专区 -->
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-hover transition-custom">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://p11-doubao-search-sign.byteimg.com/labis/06d948ed9605a6868f3c0ca63bcb05a6~tplv-be4g95zd3a-image.jpeg?rk3s=542c0f93&amp;x-expires=1776670140&amp;x-signature=Q5w%2FUd%2FDDPZlPdnjqPOAQSKbRlk%3D" alt="安全互动专区" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-secondary mb-2">安全互动专区</h3>
+                        <p class="text-gray-600 mb-4">隐患上报、AED地图查询等互动功能</p>
+                        <div class="flex space-x-2">
+                            <button onclick="reportHazard()" class="flex-1 bg-secondary text-white py-2 rounded-md hover:bg-yellow-500 transition-custom flex items-center justify-center">
+                                <i class="fa fa-exclamation-triangle mr-2"></i>隐患上报
+                            </button>
+                            <button onclick="showAEDMap()" class="flex-1 bg-red-600 text-white py-2 rounded-md hover:bg-red-700 transition-custom flex items-center justify-center">
+                                <i class="fa fa-medkit mr-2"></i>AED地图
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        
+    </main>
+
+    <!-- 模态框 -->
+    <div id="modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-xl shadow-xl max-w-lg w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 id="modal-title" class="text-xl font-bold text-gray-800"></h3>
+                    <button onclick="closeModal()" class="text-gray-500 hover:text-gray-700">
+                        <i class="fa fa-times text-xl"></i>
+                    </button>
+                </div>
+                <div id="modal-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 当前日期时间显示
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric', 
+                weekday: 'long',
+                hour: '2-digit', 
+                minute: '2-digit'
+            };
+            document.getElementById('current-date-time').textContent = now.toLocaleDateString('zh-CN', options);
+        }
+        
+        updateDateTime();
+        setInterval(updateDateTime, 60000);
+        
+        // 模态框控制
+        function openModal(title, content) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-content').innerHTML = content;
+            document.getElementById('modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // 出口详情
+        function showExitDetails(exit) {
+            const exitDetails = {
+                'A': {
+                    title: '出口 A 详情',
+                    direction: '西北向',
+                    landmark: '永安路',
+                    facilities: [],
+                    video: 'https://example.com/exit-a-video.mp4'
+                },
+                'B': {
+                    title: '出口 B 详情',
+                    direction: '西南向',
+                    landmark: '永安路',
+                    facilities: ['无障碍垂梯'],
+                    video: 'https://example.com/exit-b-video.mp4'
+                },
+                'C': {
+                    title: '出口 C 详情',
+                    direction: '东南向',
+                    landmark: '平洲中心小学',
+                    facilities: ['扶梯'],
+                    video: 'https://example.com/exit-c-video.mp4'
+                },
+                'D': {
+                    title: '出口 D 详情',
+                    direction: '东南向',
+                    landmark: '永安路',
+                    facilities: [],
+                    video: 'https://example.com/exit-d-video.mp4'
+                },
+                'E': {
+                    title: '出口 E 详情',
+                    direction: '东南向',
+                    landmark: '永安路',
+                    facilities: ['无障碍垂梯'],
+                    video: 'https://example.com/exit-e-video.mp4'
+                }
+            };
+            
+            const details = exitDetails[exit];
+            let content = `
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <i class="fa fa-compass text-primary mr-2"></i>
+                        <span class="font-medium">朝向: ${details.direction}</span>
+                    </div>
+                    <div class="flex items-center">
+                        <i class="fa fa-building text-primary mr-2"></i>
+                        <span class="font-medium">地面地标: ${details.landmark}</span>
+                    </div>
+                    <div>
+                        <p class="font-medium mb-1">出口设施:</p>
+                        <div class="text-gray-600">
+                            ${details.facilities.length > 0 ? 
+                                `<ul class="list-disc list-inside">
+                                    ${details.facilities.map(facility => `<li>${facility}</li>`).join('')}
+                                </ul>` : 
+                                '暂无'
+                            }
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            openModal(details.title, content);
+        }
+        
+        // 公交接驳信息
+        function showBusDetails(exit) {
+            const busDetails = {
+                'A': {
+                    title: '出口 A 公交信息',
+                    buses: [
+                        { line: '佛211', direction: '平南村委（北行）', distance: '', time: '06:20-22:00' },
+                        { line: 'K201', direction: '平南村委（北行）', distance: '', time: '06:55-次日00:30' }
+                    ]
+                },
+
+                'C': {
+                    title: '出口 C 公交信息',
+                    buses: [
+                        { line: '佛211', direction: '平南村委（北行）', distance: '', time: '06:20-22:00' },
+                        { line: 'K201', direction: '平南村委（北行）', distance: '', time: '06:55-次日00:30' }
+                    ]
+                },
+                'D': {
+                    title: '出口 D 公交信息',
+                    buses: [
+                        { line: '佛211', direction: '平南村委（东行）', distance: '', time: '06:20-22:00' },
+                        { line: 'K201', direction: '平南村委（东行）', distance: '', time: '06:55-次日00:30' }
+                    ]
+                },
+                'E': {
+                    title: '出口 E 公交信息',
+                    buses: [
+                        { line: '佛211', direction: '平南村委（南行）', distance: '', time: '06:20-22:00' },
+                        { line: 'K201', direction: '平南村委（南行）', distance: '', time: '06:55-次日00:30' }
+                    ]
+                }
+            };
+            
+            const details = busDetails[exit];
+            let content = `
+                <div class="space-y-4">
+                    <h4 class="font-medium text-lg">${details.title}</h4>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full bg-white">
+                            <thead>
+                                <tr>
+                                    <th class="py-2 px-4 border-b text-left">线路</th>
+                                    <th class="py-2 px-4 border-b text-left">方向</th>
+                                    <th class="py-2 px-4 border-b text-left">首末班车</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${details.buses.map(bus => `
+                                    <tr>
+                                        <td class="py-2 px-4 border-b">${bus.line}</td>
+                                        <td class="py-2 px-4 border-b">${bus.direction}</td>
+                                        <td class="py-2 px-4 border-b">${bus.time}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('bus-details').innerHTML = content;
+        }
+        
+        // 周边设施
+        function showFacilities(type) {
+            const facilities = {
+                'medical': {
+                    title: '医疗设施',
+                    items: [
+                        { name: '平南医院', distance: '步行8分钟', contact: '020-12345678', time: '08:00-20:00' },
+                        { name: '平南社区医疗中心', distance: '步行15分钟', contact: '020-87654321', time: '09:00-18:00' }
+                    ]
+                },
+                'education': {
+                    title: '教育设施',
+                    items: [
+                        { name: '平洲中心小学', distance: '步行2分钟', contact: '0757-86779362', time: '' },
+                        { name: '映月第三小学（平南小学）', distance: '步行10分钟', contact: '0757-86774314', time: '' }
+                    ]
+                },
+                'shopping': {
+                    title: '商超设施',
+                    items: [
+                        { name: '平南商场', distance: '步行3分钟', contact: '020-35792468', time: '10:00-22:00' },
+                        { name: '平南超市', distance: '步行5分钟', contact: '020-46813579', time: '08:00-22:00' }
+                    ]
+                },
+                'government': {
+                    title: '政务设施',
+                    items: [
+                        { name: '平南区政府', distance: '步行12分钟', contact: '020-57924681', time: '09:00-17:00' },
+                        { name: '平南派出所', distance: '步行10分钟', contact: '020-68135792', time: '24小时' }
+                    ]
+                }
+            };
+            
+            const facility = facilities[type];
+            let content = `
+                <div class="space-y-4">
+                    <h4 class="font-medium text-lg">${facility.title}</h4>
+                    <div class="space-y-3">
+                        ${facility.items.map(item => `
+                            <div class="bg-white p-3 rounded-lg shadow-sm">
+                                <div class="flex justify-between items-center">
+                                    <h5 class="font-medium">${item.name}</h5>
+                                    <span class="text-sm text-gray-500">${item.distance}</span>
+                                </div>
+                                <div class="mt-2 text-sm text-gray-600">
+                                    <p><i class="fa fa-phone mr-1 text-gray-400"></i>${item.contact}</p>
+                                    <p><i class="fa fa-clock-o mr-1 text-gray-400"></i>${item.time}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('facilities-details').innerHTML = content;
+        }
+        
+        // 乘车安全指南
+        function showSafetyGuide() {
+            const content = `
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-subway text-primary mr-2"></i>候车安全
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>请站在黄色安全线外候车</li>
+                            <li>请勿倚靠屏蔽门</li>
+                            <li>注意列车与站台之间的缝隙</li>
+                            <li>照顾好老人、小孩和行动不便者</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-ban text-red-500 mr-2"></i>乘车禁忌
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>禁止携带易燃易爆物品</li>
+                            <li>禁止在车厢内吸烟、饮食</li>
+                            <li>禁止在车厢内大声喧哗</li>
+                            <li>禁止在车厢内乞讨、卖艺</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-shield text-secondary mr-2"></i>防扒提示
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>保管好个人财物</li>
+                            <li>在人多拥挤时提高警惕</li>
+                            <li>贵重物品贴身存放</li>
+                            <li>发现可疑人员及时报警</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-elevator text-tertiary mr-2"></i>扶梯安全
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>站稳扶好，请勿奔跑</li>
+                            <li>请勿在扶梯上使用手机</li>
+                            <li>儿童和老人应由家人陪同</li>
+                            <li>请勿携带大件行李乘坐扶梯</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-blue-50 p-4 rounded-lg">
+                        <h4 class="font-bold text-primary mb-2">安全小贴士</h4>
+                        <p class="text-gray-700">如遇紧急情况，请保持冷静，听从工作人员指挥，或使用紧急呼叫装置联系工作人员。</p>
+                    </div>
+                </div>
+            `;
+            
+            openModal('乘车安全指南', content);
+        }
+        
+        // 应急处置流程
+        function showEmergencyProcedure() {
+            const content = `
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-fire text-red-500 mr-2"></i>火灾逃生
+                        </h4>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-2">
+                            <li>保持冷静，不要惊慌</li>
+                            <li>听从工作人员指挥，使用最近的安全出口</li>
+                            <li>用湿毛巾捂住口鼻，低姿前行</li>
+                            <li>不要乘坐电梯</li>
+                            <li>到达安全区域后，及时联系家人</li>
+                        </ol>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-train text-primary mr-2"></i>列车故障
+                        </h4>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-2">
+                            <li>保持冷静，听从列车工作人员广播</li>
+                            <li>不要尝试自行打开车门</li>
+                            <li>如需疏散，按照工作人员指示行动</li>
+                            <li>注意脚下安全，照顾好同行人员</li>
+                        </ol>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-user text-gray-500 mr-2"></i>人员晕倒
+                        </h4>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-2">
+                            <li>立即通知工作人员</li>
+                            <li>不要随意移动伤者</li>
+                            <li>如有必要，可协助工作人员进行急救</li>
+                            <li>保持现场秩序，为急救创造空间</li>
+                        </ol>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-exclamation-triangle text-yellow-500 mr-2"></i>紧急按钮位置
+                        </h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-2">
+                            <li>站台头端设有紧急停车按钮</li>
+                            <li>车厢内设有紧急呼叫装置</li>
+                            <li>垂梯有紧急求助按钮</li>
+                        </ul>
+                    </div>
+                </div>
+            `;
+            
+            openModal('应急处置流程', content);
+        }
+        
+        // 设施安全使用
+        function showFacilitySafety() {
+            const content = `
+                <div class="space-y-6">
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-credit-card text-blue-500 mr-2"></i>自动售票机(TVM)
+                        </h4>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <p class="font-medium mb-2">使用方法:</p>
+                            <ol class="list-decimal list-inside text-gray-600 space-y-1 mb-3">
+                                <li>选择目的地或票种</li>
+                                <li>投入纸币或硬币</li>
+                                <li>取票和找零</li>
+                            </ol>
+                            <p class="font-medium mb-2">常见问题:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li>吞币: 请联系客服中心工作人员</li>
+                                <li>不出票: 检查是否已扣款，如有问题联系工作人员</li>
+                                <li>机器故障: 请使用其他售票机或前往客服中心</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-wheelchair text-green-500 mr-2"></i>无障碍电梯
+                        </h4>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <p class="font-medium mb-2">使用方法:</p>
+                            <ol class="list-decimal list-inside text-gray-600 space-y-1 mb-3">
+                                <li>按下电梯外呼叫按钮</li>
+                                <li>等待电梯到达</li>
+                                <li>进入电梯后按下目标楼层</li>
+                                <li>到达后，按下开门按钮</li>
+                            </ol>
+                            <p class="font-medium mb-2">安全注意事项:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li>请勿超载</li>
+                                <li>请勿在电梯内吸烟</li>
+                                <li>如遇故障，请使用紧急呼叫装置</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-2 flex items-center">
+                            <i class="fa fa-ticket text-purple-500 mr-2"></i>闸机
+                        </h4>
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <p class="font-medium mb-2">使用方法:</p>
+                            <ol class="list-decimal list-inside text-gray-600 space-y-1 mb-3">
+                                <li>准备好车票或交通卡</li>
+                                <li>在感应区刷卡或插票</li>
+                                <li>闸机打开后迅速通过</li>
+                                <li>出站时，单程票请插入回收口</li>
+                            </ol>
+                            <p class="font-medium mb-2">常见问题:</p>
+                            <ul class="list-disc list-inside text-gray-600 space-y-1">
+                                <li>卡/票无效: 请联系客服中心</li>
+                                <li>闸机吞卡: 请联系客服中心工作人员</li>
+                                <li>闸机不开: 检查是否已刷卡，或使用其他闸机</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            openModal('设施安全使用', content);
+        }
+        
+        // 隐患上报
+        function reportHazard() {
+            const content = `
+                <form id="hazard-form" class="space-y-4">
+                    <div>
+                        <label for="hazard-type" class="block text-gray-700 font-medium mb-1">隐患类型</label>
+                        <select id="hazard-type" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                            <option value="">请选择隐患类型</option>
+                            <option value="facility">设施损坏</option>
+                            <option value="environment">环境问题</option>
+                            <option value="safety">安全隐患</option>
+                            <option value="other">其他问题</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="hazard-location" class="block text-gray-700 font-medium mb-1">隐患位置</label>
+                        <input type="text" id="hazard-location" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="例如: 站厅A出口附近">
+                    </div>
+                    
+                    <div>
+                        <label for="hazard-description" class="block text-gray-700 font-medium mb-1">隐患描述</label>
+                        <textarea id="hazard-description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="请详细描述您发现的隐患..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-1">上传图片</label>
+                        <div class="flex items-center justify-center w-full">
+                            <label for="file-upload" class="flex flex-col items-center justify-center w-full h-32 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100">
+                                <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                                    <i class="fa fa-cloud-upload text-3xl text-gray-400 mb-2"></i>
+                                    <p class="mb-2 text-sm text-gray-500"><span class="font-semibold">点击上传</span> 或拖放</p>
+                                    <p class="text-xs text-gray-500">PNG, JPG 或 GIF (最大 10MB)</p>
+                                </div>
+                                <input id="file-upload" type="file" class="hidden" accept="image/*" />
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label for="contact-info" class="block text-gray-700 font-medium mb-1">联系方式 (选填)</label>
+                        <input type="text" id="contact-info" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="电话或邮箱，方便我们联系您了解更多情况">
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="button" onclick="submitHazardReport()" class="w-full bg-secondary text-white py-2 rounded-md hover:bg-yellow-500 transition-custom flex items-center justify-center">
+                            <i class="fa fa-paper-plane mr-2"></i>提交报告
+                        </button>
+                    </div>
+                </form>
+            `;
+            
+            openModal('隐患上报', content);
+        }
+        
+        // 提交隐患报告
+        function submitHazardReport() {
+            const type = document.getElementById('hazard-type').value;
+            const location = document.getElementById('hazard-location').value;
+            const description = document.getElementById('hazard-description').value;
+            
+            if (!type || !location || !description) {
+                alert('请填写必填项');
+                return;
+            }
+            
+            // 模拟提交
+            alert('感谢您的反馈，我们会尽快处理！');
+            closeModal();
+        }
+        
+        // AED地图
+        function showAEDMap() {
+            const content = `
+                <div class="space-y-4">
+                    <p class="text-gray-600">AED (自动体外除颤器) 是一种便携式的医疗设备，可以诊断特定的心律失常，并通过电击除颤来挽救心脏骤停患者的生命。</p>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">平南站AED位置</h4>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>站厅非付费区天桥中部（出站闸机对面）</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-50 p-4 rounded-lg">
+                        <h4 class="font-medium mb-2">使用方法</h4>
+                        <ol class="list-decimal list-inside text-gray-600 space-y-1">
+                            <li>打开AED电源</li>
+                            <li>按照语音提示操作</li>
+                            <li>贴上电极片</li>
+                            <li>按下除颤按钮(如有需要)</li>
+                            <li>进行心肺复苏</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="mt-4 text-center">
+                        <a href="https://emergency.example.com/aed-map" target="_blank" class="text-red-600 hover:text-red-700 font-medium flex items-center justify-center">
+                            <i class="fa fa-external-link mr-2"></i>查看全市AED地图
+                        </a>
+                    </div>
+                </div>
+            `;
+            
+            openModal('AED地图查询', content);
+        }
+        
+        // 意见反馈
+        function showFeedbackForm() {
+            const content = `
+                <form id="feedback-form" class="space-y-4">
+                    <div>
+                        <label for="feedback-type" class="block text-gray-700 font-medium mb-1">反馈类型</label>
+                        <select id="feedback-type" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tertiary">
+                            <option value="">请选择反馈类型</option>
+                            <option value="suggestion">建议</option>
+                            <option value="complaint">投诉</option>
+                            <option value="praise">表扬</option>
+                            <option value="inquiry">咨询</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label for="feedback-content" class="block text-gray-700 font-medium mb-1">反馈内容</label>
+                        <textarea id="feedback-content" rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tertiary" placeholder="请详细描述您的反馈内容..."></textarea>
+                    </div>
+                    
+                    <div>
+                        <label for="feedback-contact" class="block text-gray-700 font-medium mb-1">联系方式 (选填)</label>
+                        <input type="text" id="feedback-contact" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-tertiary" placeholder="电话或邮箱，方便我们回复您">
+                    </div>
+                    
+                    <div class="pt-4">
+                        <button type="button" onclick="submitFeedback()" class="w-full bg-tertiary text-white py-2 rounded-md hover:bg-green-600 transition-custom flex items-center justify-center">
+                            <i class="fa fa-paper-plane mr-2"></i>提交反馈
+                        </button>
+                    </div>
+                </form>
+            `;
+            
+            openModal('意见反馈', content);
+        }
+        
+        // 提交意见反馈
+        function submitFeedback() {
+            const type = document.getElementById('feedback-type').value;
+            const content = document.getElementById('feedback-content').value;
+            
+            if (!type || !content) {
+                alert('请填写必填项');
+                return;
+            }
+            
+            // 模拟提交
+            alert('感谢您的反馈，我们会尽快处理！');
+            closeModal();
+        }
+        
+        // 点击外部关闭模态框
+        document.getElementById('modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 默认显示出口A的公交信息
+            showBusDetails('A');
+            
+            // 默认显示教育设施信息
+            showFacilities('education');
+        });
+    </script>
+
+
+</body></html>
